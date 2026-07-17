@@ -1,0 +1,126 @@
+/* ==========================================================================
+   RESPONSIVE.CSS
+   Fluid type/spacing system + full breakpoint coverage (320px → 3440px+)
+   and a hero composition upgrade. Loaded last so it can safely refine
+   styles.css / enhancements.css without touching brand colors or content.
+
+   Layout inspiration (composition/spacing/hierarchy only — no branding,
+   colors, text, or graphics reused) drawn from a reference campaign site
+   provided by the client.
+   ========================================================================== */
+
+/* ---------- Fluid spacing scale (8 / 16 / 24 / 32 / 48 / 64 / 96 / 128) ---------- */
+:root {
+  --space-1: 0.5rem;   /* 8px  */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 3rem;     /* 48px */
+  --space-6: 4rem;     /* 64px */
+  --space-7: 6rem;     /* 96px */
+  --space-8: 8rem;     /* 128px */
+
+  --container-max: min(1400px, 92vw);
+}
+
+/* ---------- Accessibility helpers ---------- */
+.skip-link {
+  position: absolute;
+  top: -60px; left: 1rem;
+  background: var(--dark-navy);
+  color: #fff;
+  padding: 0.9rem 1.4rem;
+  border-radius: 8px;
+  z-index: 10000;
+  font-weight: 700;
+  transition: top 0.25s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---------- Global overflow safety ---------- */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg { max-width: 100%; height: auto; }
+
+/* ---------- Fluid section rhythm ---------- */
+.section-pad {
+  padding-block: clamp(4.5rem, 9vw, var(--space-8));
+  padding-inline: clamp(1.25rem, 5vw, 5%);
+}
+.section-title { font-size: clamp(2.6rem, 6vw, 5.5rem); margin-bottom: clamp(2.5rem, 6vw, var(--space-7)); }
+
+/* Hero responsive behavior now lives entirely in css/hero.css */
+
+/* ---------- Cards: guaranteed equal height across breakpoints ---------- */
+.facts-grid, .news-grid { align-items: stretch; }
+.fact-card, .news-card, .why-block { height: 100%; }
+.news-card { display: flex; flex-direction: column; }
+
+/* ---------- Full breakpoint sweep ---------- */
+
+/* Small phones: 320–374px */
+@media (max-width: 374px) {
+  .logo { font-size: 1.6rem; }
+  .hero h1 { font-size: clamp(2.4rem, 11vw, 3rem); }
+  .btn { padding: 1rem 1.8rem; font-size: 0.85rem; }
+  .fact-value { font-size: 3.2rem !important; }
+  .cta-banner h2 { font-size: 2.6rem; }
+}
+
+/* Standard phones: 375–479px */
+@media (min-width: 375px) and (max-width: 479px) {
+  .hero h1 { font-size: clamp(2.8rem, 12vw, 3.4rem); }
+}
+
+/* Large phones: 480–767px */
+@media (min-width: 480px) and (max-width: 767px) {
+  .facts-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+}
+
+/* Tablets: 768–1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .facts-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-block { grid-template-columns: 1fr; text-align: center; gap: var(--space-4); }
+  .why-block:nth-child(even) .why-content,
+  .why-block:nth-child(even) .why-visual { order: initial; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+/* Small laptops: 1024–1365px */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .sws-hero__figure { height: min(64svh, 560px); }
+}
+
+/* Standard laptops / large desktops: 1920px+ */
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+  .facts-grid, .news-grid { max-width: 1600px; }
+}
+
+/* Ultra-wide: 2560px+ */
+@media (min-width: 2560px) {
+  html { font-size: 20px; }
+  .hero, .support-shell, .facts-grid, .news-grid, .timeline-wrap, .footer-top {
+    max-width: 1900px;
+    margin-inline: auto;
+  }
+}
+
+/* Super ultra-wide: 3440px+ */
+@media (min-width: 3440px) {
+  html { font-size: 22px; }
+}
+
+/* ---------- Reduced/zero horizontal-scroll guarantees for grids ---------- */
+.facts-grid, .news-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stand With Sonam - Campaign</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+
+  <a href="#home" class="skip-link">Skip to content</a>
+  <div class="page-loader" id="pageLoader"><div class="page-loader-mark"></div></div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="logo">Stand With Sonam</div>
+    <nav>
+      <ul>
+        <li><a href="#facts">The Facts</a></li>
+        <li><a href="#why">Why This Protest</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#updates">Updates</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+  </header>
+
+  <!-- Hero Section — 16:9 campaign-banner layout (see css/hero.css) -->
+  <section class="sws-hero" id="home">
+    <div class="sws-hero__frame">
+      <div class="sws-hero__backdrop" aria-hidden="true">
+        <div class="sws-hero__grain"></div>
+        <div class="sws-hero__stroke sws-hero__stroke--blue"></div>
+        <div class="sws-hero__stroke sws-hero__stroke--orange"></div>
+        <div class="sws-hero__halftone"></div>
+        <svg class="sws-hero__monument" viewBox="0 0 200 160" fill="none" aria-hidden="true">
+          <rect x="10" y="130" width="180" height="10" fill="currentColor"/>
+          <rect x="20" y="40" width="18" height="90" fill="currentColor"/>
+          <rect x="162" y="40" width="18" height="90" fill="currentColor"/>
+          <path d="M38 130V70a62 62 0 0 1 124 0v60" stroke="currentColor" stroke-width="16" fill="none"/>
+          <rect x="90" y="10" width="20" height="20" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="sws-hero__aside" aria-hidden="true">
+        <div class="sws-hero__badges">
+          <span class="sws-hero__badge-circle" title="Civil Society Backed">⚖️</span>
+          <span class="sws-hero__badge-circle" title="Student Led">🎓</span>
+          <span class="sws-hero__badge-circle" title="Nationwide Solidarity">✊</span>
+        </div>
+        <div class="sws-hero__quote">
+          <span class="sws-hero__quote-mark">&ldquo;</span>
+          <p>We are not against anyone.<br>We are for the future.</p>
+        </div>
+      </div>
+
+      <div class="sws-hero__stage">
+        <div class="sws-hero__copy">
+          <div class="sws-hero__eyebrow-row">
+            <span class="sws-hero__badge">CJP Protest · Jantar Mantar</span>
+            <span class="sws-hero__live" id="liveDayBadge">
+              <span class="sws-hero__live-dot"></span>
+              LIVE • DAY <span id="liveDayNumber" data-protest-day>19</span>
+            </span>
+          </div>
+
+          <h1 class="sws-hero__heading">STAND WITH<span class="sws-hero__heading-fist">✊</span><br><span class="sws-hero__heading-accent">SONAM</span></h1>
+
+          <p class="sws-hero__statement">An Indefinite Fast. A Demand for Accountability.</p>
+
+          <p class="sws-hero__highlight">Join citizens nationwide in supporting peaceful democratic participation and accountability.</p>
+
+          <p class="sws-hero__desc">Since June 28, 2026, educationist and climate activist Sonam Wangchuk has held an indefinite hunger strike at Jantar Mantar — standing with the Cockroach Janta Party's call for Education Minister Dharmendra Pradhan to resign after the NEET-UG paper leak upended the futures of millions of students.</p>
+
+          <div class="sws-hero__actions">
+            <a href="support.html" class="btn btn-primary btn-pill">Join the Movement <span class="sws-hero__arrow">→</span></a>
+            <a href="#facts" class="btn btn-secondary">See the Facts <span class="sws-hero__arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="sws-hero__stampcol">
+          <div class="sws-hero__stamp">
+            <span class="sws-hero__stamp-eyebrow">Today Is</span>
+            <div class="sws-hero__stamp-number" id="liveDayNumberStamp" data-protest-day>19</div>
+            <div class="sws-hero__stamp-unit">Days</div>
+            <div class="sws-hero__stamp-sub">Without Food</div>
+          </div>
+          <div class="sws-hero__since">📅 Since June 28, 2026</div>
+        </div>
+
+        <div class="sws-hero__figure">
+          <img src="assets/images/sonam-cutout.png" alt="Sonam Wangchuk speaking at the Jantar Mantar protest site" class="sws-hero__cutout">
+        </div>
+      </div>
+
+      <div class="sws-hero__crowd" aria-hidden="true"></div>
+    </div>
+
+    <div class="sws-hero__pillars">
+      <div class="sws-hero__pillar">
+        <span class="sws-hero__pillar-icon">☮</span>
+        <div class="sws-hero__pillar-text"><strong>Peaceful Protest</strong><span>Standing for justice through non-violence</span></div>
+      </div>
+      <div class="sws-hero__pillar">
+        <span class="sws-hero__pillar-icon">🛡️</span>
+        <div class="sws-hero__pillar-text"><strong>Public Accountability</strong><span>Demanding answers and responsibility</span></div>
+      </div>
+      <div class="sws-hero__pillar">
+        <span class="sws-hero__pillar-icon">🎓</span>
+        <div class="sws-hero__pillar-text"><strong>Students' Future</strong><span>Protecting the dreams of millions of young Indians</span></div>
+      </div>
+      <div class="sws-hero__pillar">
+        <span class="sws-hero__pillar-icon">🤝</span>
+        <div class="sws-hero__pillar-text"><strong>Nationwide Support</strong><span>United voices from across the country</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Facts Dashboard -->
+  <section class="section-pad facts-section" id="facts">
+    <h2 class="section-title reveal">The Facts</h2>
+    <div class="facts-grid">
+      
+      <div class="fact-card reveal">
+        <div class="fact-icon">⏳</div>
+        <div class="fact-title">DURATION</div>
+        <div class="fact-value num-count" data-protest-day data-target="19">19</div>
+        <div class="fact-desc">Days on an indefinite fast since June 28, 2026. The physical toll mounts daily.</div>
+      </div>
+
+      <div class="fact-card reveal reveal-delay-1">
+        <div class="fact-icon">📍</div>
+        <div class="fact-title">LOCATION</div>
+        <div class="fact-value" style="font-size: 3.6rem; margin-bottom: 1.5rem;">JANTAR MANTAR</div>
+        <div class="fact-desc">The historic Delhi protest site near Parliament, at the heart of the CJP sit-in.</div>
+      </div>
+
+      <div class="fact-card reveal reveal-delay-2">
+        <div class="fact-icon">⚖️</div>
+        <div class="fact-title">WEIGHT LOST</div>
+        <div class="fact-value num-count" data-target="9">9</div>
+        <div class="fact-desc">Kilograms lost so far. His weight has fallen to roughly 57 kg under 24/7 doctor supervision.</div>
+      </div>
+
+      <div class="fact-card reveal">
+        <div class="fact-icon">🏥</div>
+        <div class="fact-title">HEALTH STATUS</div>
+        <div class="fact-value" style="font-size: 3rem; color: var(--accent-red); margin-bottom: 2rem;">COURT-<br>MONITORED</div>
+        <div class="fact-desc">The Delhi High Court has ordered daily clinical checks after a plea over his deteriorating condition.</div>
+      </div>
+
+      <div class="fact-card reveal reveal-delay-1">
+        <div class="fact-icon">✍️</div>
+        <div class="fact-title">PUBLIC BACKING</div>
+        <div class="fact-value num-count" data-target="1800">1800</div>
+        <div class="fact-desc">+ artistes, academics, writers and social activists have publicly backed the protesters' demands.</div>
+      </div>
+
+      <div class="fact-card reveal reveal-delay-2">
+        <div class="fact-icon">🏛️</div>
+        <div class="fact-title">NEXT MILESTONE</div>
+        <div class="fact-value" style="font-size: 3.2rem; margin-bottom: 1.5rem;">JULY 20</div>
+        <div class="fact-desc">The CJP's planned "Chalo Sansad" march to Parliament as the Monsoon Session opens.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why This Protest -->
+  <section class="section-pad why-section" id="why">
+    <h2 class="section-title reveal">Why This Protest</h2>
+    <div class="why-layout">
+      
+      <div class="why-block reveal">
+        <div class="why-content">
+          <h3><span style="color:var(--orange)">01</span> The NEET Paper Leak</h3>
+          <p>The NEET-UG 2026 exam, the gateway for over 2.2 million aspiring doctors, was held on May 3 and cancelled ten days later after allegations of a leaked "guess paper" and other irregularities. A re-test followed on June 21 under heavy security.</p>
+          <p>The fallout also touched the CBSE's Class XII on-screen marking system, deepening students' distrust in the exam apparatus.</p>
+        </div>
+        <div class="why-visual">
+          <div class="why-icon">📝</div>
+          <h4>Systemic Failure</h4>
+        </div>
+      </div>
+
+      <div class="why-block reveal">
+        <div class="why-content">
+          <h3><span style="color:var(--orange)">02</span> Why Wangchuk Joined</h3>
+          <p>Sonam Wangchuk, the Leh-based engineer and educator known for inspiring a character in <em>3 Idiots</em>, said any "self-respecting" education minister would resign after such a lapse. When Minister Dharmendra Pradhan did not step down, Wangchuk joined the Cockroach Janta Party's sit-in and began his own fast on June 28.</p>
+          <p>He has framed the fast as solidarity with students, saying he is "just an ordinary citizen" trying to fulfil his responsibilities.</p>
+        </div>
+        <div class="why-visual">
+          <div class="why-icon">🤝</div>
+          <h4>Solidarity Fast</h4>
+        </div>
+      </div>
+
+      <div class="why-block reveal">
+        <div class="why-content">
+          <h3><span style="color:var(--orange)">03</span> The Core Demands</h3>
+          <p>The Cockroach Janta Party — founded by 30-year-old Abhijeet Dipke — is demanding Minister Pradhan's resignation, a structural overhaul of the National Testing Agency, and compensation for the families of students who died by suicide amid the exam turmoil.</p>
+          <p>The party describes itself as representing "the lazy, the unemployed, and the chronically correct," and has drawn millions of young followers online since its founding in May.</p>
+        </div>
+        <div class="why-visual">
+          <div class="why-icon">📜</div>
+          <h4>Core Demands</h4>
+        </div>
+      </div>
+
+      <div class="why-block reveal">
+        <div class="why-content">
+          <h3><span style="color:var(--orange)">04</span> A Deteriorating, Watched Situation</h3>
+          <p>Nineteen days in, Wangchuk has lost more than 9 kg and doctors report falling blood pressure and blood sugar. The Delhi High Court is hearing a plea for his hospitalisation, and the Centre has told the court it will act on doctors' advice.</p>
+          <p>Wangchuk has asked supporters not to press him to end the fast, but to join the CJP's "Chalo Sansad" march to Parliament on July 20.</p>
+        </div>
+        <div class="why-visual">
+          <div class="why-icon">⏳</div>
+          <h4>Critical Window</h4>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="section-pad timeline-section" id="timeline">
+    <h2 class="section-title reveal">The Journey</h2>
+    <div class="timeline-wrap">
+      
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">May 3–13</span>
+            <span class="time-date">2026</span>
+          </div>
+          <h3>NEET-UG Exam Cancelled</h3>
+          <p>The NEET-UG exam is held on May 3 and cancelled ten days later after allegations of a leaked "guess paper," affecting over 2.2 million aspirants nationwide.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Jun 6–20</span>
+            <span class="time-date">2026</span>
+          </div>
+          <h3>CJP's Sit-In Begins</h3>
+          <p>The Cockroach Janta Party, founded by Abhijeet Dipke, launches its Jantar Mantar protest demanding Minister Pradhan's resignation. Wangchuk pledges to join if the minister does not resign by June 5.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Jun 21</span>
+            <span class="time-date">2026</span>
+          </div>
+          <h3>NEET Re-Test Held</h3>
+          <p>The re-examination is conducted under heavy security, with the armed forces, biometric checks, and a temporary Telegram block in effect to curb fraudulent "leak" claims.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Day 1</span>
+            <span class="time-date">Jun 28, 2026</span>
+          </div>
+          <h3>Wangchuk's Fast Begins</h3>
+          <p>Sonam Wangchuk starts an indefinite hunger strike at Jantar Mantar in solidarity with the CJP, on salt and water only, urging citizens nationwide to observe their own one-day fasts.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Day 7</span>
+            <span class="time-date">Jul 4, 2026</span>
+          </div>
+          <h3>Letter to the Prime Minister</h3>
+          <p>CJP writes an open letter to PM Modi asking how long the government will "ignore Jantar Mantar," as the protest itself passes its 15th day on-site.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Day 14</span>
+            <span class="time-date">Jul 11, 2026</span>
+          </div>
+          <h3>"I Am No Modern Gandhi"</h3>
+          <p>As the fast enters its second week, Wangchuk urges citizens to become "the heroes" of their own lives rather than waiting for one leader to carry the movement.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Day 17–18</span>
+            <span class="time-date">Jul 14–15, 2026</span>
+          </div>
+          <h3>Court Petition Filed</h3>
+          <p>With Wangchuk having lost over 8.4 kg and his blood pressure falling, a PIL is filed in the Delhi High Court seeking his hospitalisation; opposition leaders publicly appeal to him to end the fast.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Day 19</span>
+            <span class="time-date">Jul 16, 2026</span>
+          </div>
+          <h3>Centre Tells Court It Will Act</h3>
+          <p>Today. The Centre tells the Delhi High Court it will provide medical intervention based on doctors' advice; the bench orders daily clinical monitoring. Wangchuk's weight has fallen to roughly 57 kg.</p>
+        </div>
+      </div>
+
+      <div class="time-card reveal">
+        <div class="time-marker"></div>
+        <div class="time-content">
+          <div class="time-header">
+            <span class="time-day">Ahead</span>
+            <span class="time-date">Jul 20, 2026</span>
+          </div>
+          <h3>"Chalo Sansad" March</h3>
+          <p>The CJP's planned march to Parliament, timed to the opening of the Monsoon Session, as pressure builds on the government to respond to the protesters' demands.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Latest Updates Section -->
+  <section class="section-pad updates-section" id="updates">
+    <h2 class="section-title reveal">Latest Updates</h2>
+    <div class="news-grid">
+      
+      <div class="news-card reveal">
+        <div class="news-thumb thumb-court">
+          <span class="news-source">COURT</span>
+        </div>
+        <div class="news-content">
+          <div class="news-date">July 16, 2026</div>
+          <h3>Centre Assures Delhi HC of Medical Care</h3>
+          <p>On Day 19, the Centre told the Delhi High Court it would provide any required medical intervention based on doctors' advice. His weight has fallen to about 57 kg, with blood pressure at 105/61.</p>
+          <a href="https://www.businesstoday.in/india/story/sonam-wangchuk-hunger-strike-day-19-centre-assures-medical-aid-delhi-high-court-543309-2026-07-16" target="_blank" rel="noopener" class="news-link">Read on Business Today &rarr;</a>
+        </div>
+      </div>
+
+      <div class="news-card reveal reveal-delay-1">
+        <div class="news-thumb thumb-solidarity">
+          <span class="news-source">SOLIDARITY</span>
+        </div>
+        <div class="news-content">
+          <div class="news-date">July 16, 2026</div>
+          <h3>Nationwide One-Day Hunger Strike</h3>
+          <p>The CJP called for a mass, one-day solidarity hunger strike across the country, as Wangchuk urged supporters to instead join the July 20 march to Parliament.</p>
+          <a href="https://www.oneindia.com/india/cjp-announces-mass-hunger-strike-on-july-16-as-activist-sonam-wangchuks-health-deteriorates-8146835.html" target="_blank" rel="noopener" class="news-link">Read on Oneindia &rarr;</a>
+        </div>
+      </div>
+
+      <div class="news-card reveal reveal-delay-2">
+        <div class="news-thumb thumb-politics">
+          <span class="news-source">POLITICS</span>
+        </div>
+        <div class="news-content">
+          <div class="news-date">July 15, 2026</div>
+          <h3>Opposition Leaders Urge Him to Break the Fast</h3>
+          <p>Congress MP Shashi Tharoor, Mamata Banerjee, Akhilesh Yadav, Uddhav Thackeray and Arvind Kejriwal have all publicly appealed to Wangchuk, even as the ruling BJP and Congress largely stay clear of the protest itself.</p>
+          <a href="https://www.theweek.in/news/india/2026/07/15/sonam-wangchuk-loses-nearly-9-kg-after-18-days-of-hunger-strike-but-bjp-congress-largely-ignore-him.html" target="_blank" rel="noopener" class="news-link">Read on The Week &rarr;</a>
+        </div>
+      </div>
+
+      <div class="news-card reveal">
+        <div class="news-thumb thumb-health">
+          <span class="news-source">HEALTH</span>
+        </div>
+        <div class="news-content">
+          <div class="news-date">July 14–15, 2026</div>
+          <h3>Health Deteriorates Sharply, PIL Filed</h3>
+          <p>Wangchuk has lost more than 9 kg and reports muscle loss and pain. A public interest litigation seeking his hospitalisation, and possible force-feeding, was heard by the Delhi High Court.</p>
+          <a href="https://www.aljazeera.com/news/2026/7/14/indian-activist-wangchuk-urged-to-end-hunger-strike-over-exam-paper-leaks" target="_blank" rel="noopener" class="news-link">Read on Al Jazeera &rarr;</a>
+        </div>
+      </div>
+
+      <div class="news-card reveal reveal-delay-1">
+        <div class="news-thumb thumb-government">
+          <span class="news-source">GOVERNMENT</span>
+        </div>
+        <div class="news-content">
+          <div class="news-date">Ongoing</div>
+          <h3>Education Minister Rejects Calls to Resign</h3>
+          <p>Minister Dharmendra Pradhan has dismissed CJP leaders as "disruptive elements" and stood firm, while accepting responsibility for the separate CBSE on-screen marking issues.</p>
+          <a href="https://www.theweek.in/news/india/2026/07/15/sonam-wangchuk-loses-nearly-9-kg-after-18-days-of-hunger-strike-but-bjp-congress-largely-ignore-him.html" target="_blank" rel="noopener" class="news-link">Read on The Week &rarr;</a>
+        </div>
+      </div>
+
+      <div class="news-card reveal reveal-delay-2">
+        <div class="news-thumb thumb-ahead">
+          <span class="news-source">AHEAD</span>
+        </div>
+        <div class="news-content">
+          <div class="news-date">July 20, 2026</div>
+          <h3>"Chalo Sansad" March to Parliament</h3>
+          <p>The CJP has announced a march to Parliament coinciding with the opening of the Monsoon Session, intensifying pressure on the government for examination reforms.</p>
+          <a href="https://www.thequint.com/news/breaking-news/sonam-wangchuk-hunger-strike-legal-political-public-response" target="_blank" rel="noopener" class="news-link">Read on The Quint &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Support CTA Banner -->
+  <section class="cta-banner reveal">
+    <div class="cta-texture"></div>
+    <h2>TIME IS RUNNING OUT</h2>
+    <p>Nineteen days in, Sonam Wangchuk's health is deteriorating under court-ordered medical watch. Stay informed, follow verified updates, and support peaceful, democratic participation ahead of the July 20 march to Parliament.</p>
+    <button class="cta-btn-huge" onclick="window.location.href='support.html'">SUPPORT THE MOVEMENT</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="foot-brand">
+        <span class="foot-logo">Stand With Sonam</span>
+        <p>An independent, citizen-led information hub tracking Sonam Wangchuk's hunger strike at Jantar Mantar and the Cockroach Janta Party's protest for education-system accountability.</p>
+      </div>
+      
+      <div class="foot-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#facts">The Facts</a></li>
+          <li><a href="#why">Why This Protest</a></li>
+          <li><a href="#timeline">The Journey</a></li>
+          <li><a href="#updates">Latest Updates</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Download Press Kit</a></li>
+          <li><a href="#">Official Demands Document</a></li>
+          <li><a href="#">Medical Bulletins Archive</a></li>
+          <li><a href="#">Volunteer Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Contact the Organizers</a></li>
+          <li><a href="#">Follow on Twitter (X)</a></li>
+          <li><a href="#">Follow on Instagram</a></li>
+          <li><a href="#">Join Telegram Channel</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bot">
+      <div class="disclaimer">
+        <strong>Important Disclaimer:</strong> This platform is an independent informational microsite created by volunteers and citizens in solidarity. It is not officially affiliated with, endorsed by, or managed by Sonam Wangchuk, the Cockroach Janta Party, or any political entity. Updates are sourced from verified news outlets including Reuters, Al Jazeera, Business Today, The Week, The Quint and Oneindia, and are current as of July 16, 2026. As this is a fast-moving situation, always verify the latest developments through primary news sources.
+      </div>
+      <div style="color: #777; font-size: 0.9rem;">
+        &copy; 2026 Stand With Sonam Initiative. Built for transparency.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/day-counter.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById('pageLoader')?.classList.add('loaded');
+    });
+  </script>
+</body>
+</html>

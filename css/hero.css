@@ -1,0 +1,401 @@
+/* ==========================================================================
+   HERO.CSS  (v2 — 16:9 campaign-banner rebuild)
+   The whole hero now behaves like a fixed-ratio campaign banner: a 16:9
+   frame that scales as one proportional unit across desktop/tablet, with
+   copy on the left, a rotated "day count" stamp in the middle, and the
+   cutout — layered over crossed brush strokes and a faint monument
+   silhouette — anchored right. A navy "pillars" strip closes the banner,
+   echoing the four-value row in the reference composition.
+
+   v3 — fixed-ratio "banner image" behavior. The frame is a permanent 16:9
+   box on every device, and every element inside is sized in container-query
+   units (cqw) rather than viewport units, so the whole composition scales
+   up/down as ONE proportional unit -- copy, stamp, cutout, pillars -- exactly
+   like a static banner image being resized. Nothing inside ever reflows,
+   restacks, or hides between breakpoints; only the overall scale changes.
+   ========================================================================== */
+
+.sws-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFF7EC 0%, #FCEEDA 55%, #FBE6CE 100%);
+  /* Establishes the container-query context every cqw unit below resolves
+     against, so sizing tracks the hero's own width, never the viewport. */
+  container-type: inline-size;
+  container-name: swshero;
+}
+
+.sws-hero__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  /* Floors at a fixed rem value so the fixed header never overlaps the copy
+     on narrow containers, but still grows proportionally like the rest of
+     the banner on wider ones. */
+  padding-top: max(5.25rem, 8cqw);
+  overflow: hidden;
+}
+
+/* ---------- Layered backdrop ---------- */
+.sws-hero__backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.sws-hero__grain { position: absolute; inset: 0; background-image: var(--paper-texture); opacity: 0.05; mix-blend-mode: multiply; }
+.sws-hero__halftone {
+  position: absolute; top: 4%; left: 38%;
+  width: 16cqw; height: 16cqw; max-width: 220px; max-height: 220px;
+  background-image: radial-gradient(var(--dark-navy) 2.2px, transparent 2.2px);
+  background-size: 20px 20px;
+  opacity: 0.08;
+  transform: rotate(10deg);
+}
+.sws-hero__monument {
+  position: absolute;
+  right: 1%;
+  bottom: 14%;
+  width: min(20cqw, 260px);
+  opacity: 0.16;
+  color: var(--dark-navy);
+}
+.sws-hero__stroke {
+  position: absolute;
+  filter: blur(1px);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+.sws-hero__stroke--blue {
+  right: 8%; top: -6%;
+  width: 30cqw; max-width: 480px; height: 62vh; max-height: 640px;
+  background: linear-gradient(200deg, var(--blue), transparent 75%);
+  opacity: 0.55;
+  transform: rotate(14deg);
+  border-radius: 40% 60% 50% 50% / 50%;
+}
+.sws-hero__stroke--orange {
+  right: -2%; top: 10%;
+  width: 26cqw; max-width: 420px; height: 55vh; max-height: 560px;
+  background: linear-gradient(20deg, var(--orange), transparent 75%);
+  opacity: 0.5;
+  transform: rotate(-10deg);
+  border-radius: 50% 50% 40% 60% / 55%;
+}
+
+/* ---------- Top-right aside: icon badges stacked above the quote ---------- */
+.sws-hero__aside {
+  position: absolute;
+  z-index: 4;
+  top: clamp(4.5rem, 8cqw, 6.5rem);
+  right: clamp(1rem, 3cqw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(0.6rem, 1.4cqw, 1rem);
+  max-width: 15cqw;
+  min-width: 150px;
+}
+.sws-hero__quote {
+  text-align: right;
+  opacity: 0;
+  animation: swsFadeIn 0.8s ease forwards;
+  animation-delay: 1.3s;
+}
+.sws-hero__quote-mark {
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 5cqw, 3.5rem);
+  color: var(--orange);
+  line-height: 0.6;
+  display: block;
+}
+.sws-hero__quote p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1cqw, 0.95rem);
+  color: var(--dark-navy);
+  line-height: 1.35;
+}
+
+/* ---------- Top-right icon badge cluster ---------- */
+.sws-hero__badges {
+  display: flex;
+  gap: 0.6rem;
+  opacity: 0;
+  animation: swsFadeIn 0.8s ease forwards;
+  animation-delay: 1.1s;
+}
+.sws-hero__badge-circle {
+  width: clamp(34px, 3cqw, 46px); height: clamp(34px, 3cqw, 46px);
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 2px solid var(--dark-navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(0.9rem, 1.4cqw, 1.2rem);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.sws-hero__badge-circle:nth-child(2) { border-color: var(--orange); }
+.sws-hero__badge-circle:nth-child(3) { border-color: var(--accent-red); }
+
+/* ---------- Stage: copy | stamp | figure ---------- */
+.sws-hero__stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.55fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 2cqw, 1.5rem);
+  padding-inline: clamp(1.25rem, 5cqw, 5%);
+  min-height: 0;
+}
+
+/* ---------- Copy column ---------- */
+.sws-hero__copy { opacity: 0; animation: swsRise 0.9s cubic-bezier(0.16,1,0.3,1) forwards; min-width: 0; }
+.sws-hero__eyebrow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: clamp(0.6rem, 1.6cqw, 1.2rem); }
+.sws-hero__badge, .sws-hero__live {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-family: 'Inter', sans-serif; font-weight: 800;
+  font-size: clamp(0.62rem, 0.85cqw, 0.75rem);
+  letter-spacing: 1.3px; text-transform: uppercase;
+  padding: clamp(0.4rem, 0.9cqw, 0.55rem) clamp(0.75rem, 1.6cqw, 1rem);
+  border-radius: 50px;
+  opacity: 0; animation: swsFadeIn 0.7s ease forwards; animation-delay: 0.35s;
+}
+.sws-hero__badge { background: var(--dark-navy); color: var(--text-light); box-shadow: 3px 3px 0 var(--orange); }
+.sws-hero__live { background: rgba(211,47,47,0.09); color: var(--accent-red); border: 1px solid rgba(211,47,47,0.3); animation-delay: 0.5s; }
+.sws-hero__live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-red); display: inline-block; animation: swsPulse 1.6s infinite; }
+
+.sws-hero__heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.9rem, 6cqw, 4.6rem);
+  line-height: 0.9;
+  color: var(--dark-navy);
+  letter-spacing: 0.5px;
+  margin-bottom: clamp(0.5rem, 1.4cqw, 0.9rem);
+  text-shadow: 4px 4px 0 rgba(15,33,71,0.05);
+  opacity: 0; animation: swsFadeIn 0.8s ease forwards; animation-delay: 0.55s;
+}
+.sws-hero__heading-fist { font-size: 0.55em; vertical-align: middle; margin-left: 0.15em; }
+.sws-hero__heading-accent { color: var(--orange); text-shadow: 4px 4px 0 rgba(245,124,0,0.18); }
+.sws-hero__statement {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(0.85rem, 1.9cqw, 1.5rem);
+  color: var(--accent-red);
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  margin-bottom: clamp(0.6rem, 1.6cqw, 1rem);
+  opacity: 0; animation: swsFadeIn 0.8s ease forwards; animation-delay: 0.7s;
+}
+.sws-hero__highlight {
+  display: inline-block;
+  font-family: 'Inter', sans-serif; font-weight: 700;
+  font-size: clamp(0.68rem, 1cqw, 0.85rem);
+  color: var(--text-light);
+  background: var(--green);
+  line-height: 1.4;
+  padding: clamp(0.5rem, 1.1cqw, 0.75rem) clamp(0.8rem, 1.6cqw, 1.1rem);
+  border-radius: 6px;
+  max-width: 480px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.08);
+  margin-bottom: clamp(0.7rem, 1.6cqw, 1.1rem);
+  opacity: 0; animation: swsFadeIn 0.8s ease forwards; animation-delay: 0.85s;
+}
+.sws-hero__desc {
+  font-size: clamp(0.7rem, 1cqw, 0.92rem);
+  color: #3a3a3a;
+  font-weight: 500;
+  line-height: 1.55;
+  max-width: 520px;
+  border-left: 3px solid var(--dark-navy);
+  padding-left: clamp(0.75rem, 1.4cqw, 1.1rem);
+  margin-bottom: clamp(0.9rem, 2cqw, 1.4rem);
+  opacity: 0; animation: swsFadeIn 0.8s ease forwards; animation-delay: 1s;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sws-hero__actions {
+  display: flex; flex-wrap: wrap; gap: clamp(0.6rem, 1.4cqw, 1rem);
+  opacity: 0; animation: swsFadeIn 0.8s ease forwards; animation-delay: 1.15s;
+}
+.sws-hero__actions .btn {
+  padding: clamp(0.7rem, 1.4cqw, 1.1rem) clamp(1.2rem, 2.4cqw, 2rem);
+  font-size: clamp(0.68rem, 0.9cqw, 0.85rem);
+  gap: 0.5rem;
+}
+.sws-hero__arrow { display: inline-block; transition: transform 0.3s ease; }
+.btn:hover .sws-hero__arrow { transform: translateX(4px); }
+
+/* ---------- Stamp column: the signature element ---------- */
+.sws-hero__stampcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.2cqw, 0.8rem);
+  opacity: 0;
+  animation: swsFadeIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+  animation-delay: 0.9s;
+}
+.sws-hero__stamp {
+  position: relative;
+  background: var(--dark-navy);
+  color: var(--text-light);
+  border: 2px solid rgba(255,255,255,0.35);
+  outline: 1px solid rgba(255,255,255,0.2);
+  outline-offset: -6px;
+  border-radius: 10px;
+  text-align: center;
+  padding: clamp(0.7rem, 1.6cqw, 1.1rem) clamp(0.9rem, 2cqw, 1.4rem);
+  transform: rotate(-4deg);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.12);
+  width: min(100%, 210px);
+}
+.sws-hero__stamp-eyebrow {
+  display: inline-block;
+  background: var(--orange);
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.55rem, 0.75cqw, 0.68rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+}
+.sws-hero__stamp-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 5cqw, 3.6rem);
+  line-height: 1;
+  color: var(--text-light);
+}
+.sws-hero__stamp-unit {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(0.85rem, 1.6cqw, 1.3rem);
+  color: var(--orange);
+  letter-spacing: 1px;
+  margin: 0.1rem 0;
+}
+.sws-hero__stamp-sub {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.6rem, 0.85cqw, 0.75rem);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+.sws-hero__since {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: clamp(0.62rem, 0.85cqw, 0.78rem);
+  font-weight: 600;
+  color: var(--dark-navy);
+  white-space: nowrap;
+}
+
+/* ---------- Figure column: the cutout ---------- */
+.sws-hero__figure {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  animation: swsFigureIn 1.1s cubic-bezier(0.16,1,0.3,1) forwards;
+  animation-delay: 0.4s;
+}
+.sws-hero__cutout {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-height: 100%;
+  width: auto;
+  max-width: 108%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(-10px 14px 22px rgba(15,33,71,0.35));
+}
+
+/* ---------- Crowd silhouette strip ---------- */
+.sws-hero__crowd {
+  position: relative;
+  z-index: 2;
+  height: clamp(28px, 5cqw, 60px);
+  margin-top: auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%230F2147' d='M0,100 L0,50 C20,60 30,30 50,40 C70,50 80,20 100,30 C120,40 130,50 150,40 C170,30 180,60 200,50 C220,40 230,20 250,30 C270,40 280,60 300,50 C320,40 330,30 350,40 C370,50 380,20 400,30 C420,40 430,50 450,40 C470,30 480,60 500,50 C520,40 530,20 550,30 C570,40 580,60 600,50 C620,40 630,30 650,40 C670,50 680,20 700,30 C720,40 730,50 750,40 C770,30 780,60 800,50 C820,40 830,20 850,30 C870,40 880,60 900,50 C920,40 930,30 950,40 C970,50 980,20 1000,30 L1000,100 Z'/%3E%3C/svg%3E") repeat-x bottom;
+  background-size: 420px 100%;
+  opacity: 0.7;
+}
+
+/* ---------- Pillars strip (closes the banner) ---------- */
+.sws-hero__pillars {
+  position: relative;
+  z-index: 3;
+  background: var(--dark-navy);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: clamp(0.7rem, 1.8cqw, 1.3rem) clamp(1rem, 4cqw, 4%);
+  gap: clamp(0.5rem, 1.5cqw, 1rem);
+}
+.sws-hero__pillar {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.1cqw, 0.85rem);
+  padding-inline-start: clamp(0.5rem, 1.5cqw, 1.2rem);
+  border-left: 1px solid rgba(255,255,255,0.15);
+}
+.sws-hero__pillar:first-child { border-left: none; padding-inline-start: 0; }
+.sws-hero__pillar-icon {
+  flex-shrink: 0;
+  width: clamp(28px, 3cqw, 40px); height: clamp(28px, 3cqw, 40px);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(0.85rem, 1.5cqw, 1.1rem);
+}
+.sws-hero__pillar-text strong {
+  display: block;
+  color: var(--text-light);
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.62rem, 0.95cqw, 0.85rem);
+  letter-spacing: 0.3px;
+  margin-bottom: 0.15rem;
+}
+.sws-hero__pillar-text span {
+  display: block;
+  color: rgba(255,255,255,0.65);
+  font-size: clamp(0.58rem, 0.8cqw, 0.74rem);
+  line-height: 1.35;
+}
+
+/* ---------- Motion ---------- */
+@keyframes swsFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes swsRise { from { opacity: 0; } to { opacity: 1; } }
+@keyframes swsFigureIn { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes swsPulse {
+  0% { box-shadow: 0 0 0 0 rgba(211,47,47,0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(211,47,47,0); }
+  100% { box-shadow: 0 0 0 0 rgba(211,47,47,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sws-hero *, .sws-hero *::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+/* Intentionally no width-based breakpoints here. The frame keeps its 16:9
+   ratio and every element keeps its position/order on all screen sizes —
+   every size value above is in container-query units (cqw), so the whole
+   hero shrinks and grows as a single proportional unit, exactly like a
+   fixed banner image, instead of restacking at breakpoints.
+
+   This relies on container query units (cqw), supported in all evergreen
+   browsers since 2023 (Chrome/Edge 105+, Safari 16+, Firefox 110+). There
+   is no meaningful fallback for older browsers -- sizes using cqw simply
+   won't apply -- but this is an acceptable baseline for a 2026 site. */

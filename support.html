@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support the Movement - Stand With Sonam</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/support.css">
+</head>
+<body>
+
+  <a href="#formCard" class="skip-link">Skip to form</a>
+  <div class="page-loader" id="pageLoader"><div class="page-loader-mark"></div></div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="logo">Stand With Sonam</div>
+    <nav>
+      <ul>
+        <li><a href="index.html#facts">The Facts</a></li>
+        <li><a href="index.html#why">Why This Protest</a></li>
+        <li><a href="index.html#timeline">Timeline</a></li>
+        <li><a href="index.html#updates">Updates</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+  </header>
+
+  <div class="support-page">
+    <div class="support-shell">
+
+      <!-- Left: intro -->
+      <div class="support-intro">
+        <span class="support-eyebrow">JOIN THE MOVEMENT</span>
+        <h1>Support The <span>Movement</span></h1>
+        <p>Add your name to a growing, nationwide call for transparency and accountability. Every voice recorded here strengthens the case for dialogue — and you'll receive a personal digital certificate of participation.</p>
+        <div class="support-stats">
+          <div class="support-stat">
+            <strong>500K+</strong>
+            <span>Signatures</span>
+          </div>
+          <div class="support-stat">
+            <strong>25</strong>
+            <span>Cities</span>
+          </div>
+          <div class="support-stat">
+            <strong data-protest-day>18</strong>
+            <span>Days Strong</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form card -->
+      <div>
+        <div class="support-card" id="formCard">
+          <h2>Add Your Voice</h2>
+          <p class="support-sub">Takes less than a minute. Your details are used only for this campaign.</p>
+
+          <form id="supportForm" novalidate>
+            <div class="form-grid">
+
+              <div class="form-group full">
+                <input type="text" id="fullName" placeholder=" " required autocomplete="name">
+                <label for="fullName">Full Name</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group full">
+                <input type="email" id="email" placeholder=" " required autocomplete="email">
+                <label for="email">Email Address</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group optional">
+                <input type="tel" id="phone" placeholder=" " autocomplete="tel">
+                <label for="phone">Phone Number</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group optional">
+                <input type="number" id="age" placeholder=" " min="13" max="120">
+                <label for="age">Age</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <input type="text" id="city" placeholder=" " required autocomplete="address-level2">
+                <label for="city">City</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <input type="text" id="district" placeholder=" " required autocomplete="address-level2">
+                <label for="district">District</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <input type="text" id="state" placeholder=" " required autocomplete="address-level1">
+                <label for="state">State</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group">
+                <input type="text" id="country" placeholder=" " required autocomplete="country-name" value="India">
+                <label for="country">Country</label>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-group full">
+                <textarea id="message" rows="3" placeholder=" " required></textarea>
+                <label for="message">Message</label>
+                <span class="field-error"></span>
+              </div>
+
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="supportCheck" required>
+              <label for="supportCheck">I support peaceful democratic participation.</label>
+            </div>
+            <span class="field-error" id="checkboxError"></span>
+
+            <button type="submit" class="btn btn-primary submit-btn">
+              <span class="spinner"></span>
+              <span class="btn-label">Submit Support</span>
+            </button>
+            <p class="form-note">By submitting, you agree your name and message may appear in aggregate campaign reporting.</p>
+          </form>
+        </div>
+
+        <!-- Success + Certificate flow -->
+        <div class="support-card success-screen" id="successScreen">
+          <div class="success-check">
+            <svg viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="24"></circle>
+              <path d="M14 27l7 7 17-17"></path>
+            </svg>
+          </div>
+          <h2>Thank You For Supporting</h2>
+          <p class="success-sub">Your support has been recorded. Here is your certificate of participation.</p>
+
+          <div class="cert-preview-wrap">
+            <div id="certificateRoot"></div>
+          </div>
+
+          <div class="success-actions">
+            <button class="btn btn-primary" id="downloadPdfBtn">Download Certificate (PDF)</button>
+            <button class="btn btn-download-png" id="downloadPngBtn">Download PNG</button>
+            <a href="index.html" class="btn btn-secondary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Certificate export dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script src="js/day-counter.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+  <script type="module" src="js/support-form.js?v=2"></script>
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById('pageLoader')?.classList.add('loaded');
+    });
+  </script>
+</body>
+</html>
